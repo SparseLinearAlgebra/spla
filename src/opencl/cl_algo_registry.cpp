@@ -30,6 +30,8 @@
 #include <core/registry.hpp>
 #include <core/top.hpp>
 
+#include <opencl/cl_m_eadd.hpp>
+#include <opencl/cl_m_emult.hpp>
 #include <opencl/cl_m_reduce.hpp>
 #include <opencl/cl_mxmT_masked.hpp>
 #include <opencl/cl_mxv.hpp>
@@ -78,6 +80,16 @@ namespace spla {
         g_registry->add(MAKE_KEY_CL_0("m_reduce", INT), std::make_shared<Algo_m_reduce_cl<T_INT>>());
         g_registry->add(MAKE_KEY_CL_0("m_reduce", UINT), std::make_shared<Algo_m_reduce_cl<T_UINT>>());
         g_registry->add(MAKE_KEY_CL_0("m_reduce", FLOAT), std::make_shared<Algo_m_reduce_cl<T_FLOAT>>());
+
+        // algorithm m_eadd
+        g_registry->add(MAKE_KEY_CL_0("m_eadd", INT), std::make_shared<Algo_m_eadd_cl<T_INT>>());
+        g_registry->add(MAKE_KEY_CL_0("m_eadd", UINT), std::make_shared<Algo_m_eadd_cl<T_UINT>>());
+        g_registry->add(MAKE_KEY_CL_0("m_eadd", FLOAT), std::make_shared<Algo_m_eadd_cl<T_FLOAT>>());
+
+        // algorithm m_emult
+        g_registry->add(MAKE_KEY_CL_0("m_emult", INT), std::make_shared<Algo_m_emult_cl<T_INT>>());
+        g_registry->add(MAKE_KEY_CL_0("m_emult", UINT), std::make_shared<Algo_m_emult_cl<T_UINT>>());
+        g_registry->add(MAKE_KEY_CL_0("m_emult", FLOAT), std::make_shared<Algo_m_emult_cl<T_FLOAT>>());
 
         // algorthm mxv_masked
         g_registry->add(MAKE_KEY_CL_0("mxv_masked", INT), std::make_shared<Algo_mxv_masked_cl<T_INT>>());
