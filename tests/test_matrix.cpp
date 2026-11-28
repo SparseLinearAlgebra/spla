@@ -271,4 +271,38 @@ TEST(matrix, emult) {
     }
 }
 
+TEST(matrix, set_fill_value_preserves_data) {
+    // Regression test: setting the fill value must not discard explicit
+    // entries. All matrix formats are sparse and never materialize the fill
+    // value in storage (it is applied on read), so the old implementation,
+    // which invalidated every format, silently lost all data on the next read.
+    const spla::uint M = 4, N = 4;
+
+    auto imat = spla::Matrix::make(M, N, spla::INT);
+    imat->set_int(0, 1, 10);
+    imat->set_int(2, 2, 20);
+
+    imat->set_fill_value(spla::Scalar::make_int(-1));
+
+    int v;
+    imat->get_int(0, 1, v);
+    EXPECT_EQ(10, v);
+    imat->get_int(2, 2, v);
+    EXPECT_EQ(20, v);
+    imat->get_int(0, 0, v);
+    EXPECT_EQ(-1, v);// missing entries report the new fill value
+
+    // data must survive round trips through the other formats
+    const spla::FormatMatrix formats[] = {spla::FormatMatrix::CpuLil, spla::FormatMatrix::CpuDok, spla::FormatMatrix::CpuCoo, spla::FormatMatrix::CpuCsr};
+    for (auto format : formats) {
+        imat->set_format(format);
+        imat->get_int(0, 1, v);
+        EXPECT_EQ(10, v);
+        imat->get_int(2, 2, v);
+        EXPECT_EQ(20, v);
+        imat->get_int(0, 0, v);
+        EXPECT_EQ(-1, v);
+    }
+}
+
 SPLA_GTEST_MAIN_WITH_FINALIZE
