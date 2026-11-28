@@ -91,10 +91,17 @@ namespace spla {
         const std::size_t buffer_size_Ax = n_values * sizeof(T);
 
         cl::Buffer staging_Ap(get_acc_cl()->get_context(), staging_flags, buffer_size_Ap);
+
+        queue.enqueueCopyBuffer(storage.Ap, staging_Ap, 0, 0, buffer_size_Ap);
+
+        if (n_values == 0) {
+            queue.enqueueReadBuffer(staging_Ap, blocking, 0, buffer_size_Ap, Ap);
+            return;
+        }
+
         cl::Buffer staging_Aj(get_acc_cl()->get_context(), staging_flags, buffer_size_Aj);
         cl::Buffer staging_Ax(get_acc_cl()->get_context(), staging_flags, buffer_size_Ax);
 
-        queue.enqueueCopyBuffer(storage.Ap, staging_Ap, 0, 0, buffer_size_Ap);
         queue.enqueueCopyBuffer(storage.Aj, staging_Aj, 0, 0, buffer_size_Aj);
         queue.enqueueCopyBuffer(storage.Ax, staging_Ax, 0, 0, buffer_size_Ax);
 
