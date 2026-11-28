@@ -1,3 +1,5 @@
+"""Frontier-based breadth-first search using spla sparse primitives."""
+
 from pyspla import INT, Descriptor, Matrix, Scalar, Vector
 
 
@@ -9,6 +11,27 @@ def bfs_spla(
     push_pull: bool = True,
     front_factor: float = 0.05,
 ):
+    """Breadth-first search from vertex s via level-synchronous frontier propagation.
+
+    Each iteration advances the current frontier by one edge using either a
+    vector-matrix product (push, vxm) or a matrix-vector product (pull, mxv);
+    in push_pull mode the cheaper one is picked by comparing the frontier
+    density against front_factor.
+
+    Args:
+        s: source vertex.
+        A: square adjacency matrix with 0/1 entries.
+        push_only: always use push (vxm) propagation.
+        pull_only: always use pull (mxv) propagation.
+        push_pull: pick push or pull per iteration by frontier density.
+        front_factor: density threshold at or below which push is preferred.
+
+    Returns:
+        (depths, reached, levels): depths[v] is the BFS level of v, 1-based
+        (source is 1, its neighbors 2, ...), 0 for unreached vertices;
+        reached is the number of reached vertices; levels is the number of
+        iterations executed (max 0-based distance + 1).
+    """
     n = A.n_rows
     if not (push_only or pull_only or push_pull):
         push_only = True

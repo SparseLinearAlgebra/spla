@@ -1,9 +1,25 @@
+"""PageRank using spla sparse primitives."""
+
 import math
 
 from pyspla import FLOAT, Matrix, Scalar, Vector
 
 
 def pr_spla(A: Matrix, alpha: float, eps: float):
+    """PageRank by power iteration.
+
+    Repeats p = A * p_prev + (1 - alpha) / N until the L2 norm of the change
+    drops below eps.
+
+    Args:
+        A: contribution matrix, A[i, j] is the weight with which the rank of
+        j contributes to i (built by read_mtx_pr_spla / read_vectors_pr_spla).
+        alpha: damping factor.
+        eps: convergence tolerance (L2 norm of the rank change).
+
+    Returns:
+        The converged PageRank vector.
+    """
     N = A.n_rows
     mask = Vector(N, FLOAT)
     addition = Vector(N, FLOAT).fill_with(Scalar(FLOAT, (1.0 - alpha) / N))

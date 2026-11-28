@@ -1,3 +1,9 @@
+"""Command-line driver for the spla graph algorithms.
+
+Runs one of bfs / sssp / pr / tc on a graph loaded from a Matrix Market
+(.mtx) or vectors (.txt) file and writes the result to an output file.
+"""
+
 import argparse
 import math
 import sys
@@ -20,6 +26,7 @@ INF = math.inf
 
 
 def main():
+    """Parse the arguments, run the selected algorithm, and write the result file."""
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--algo",
