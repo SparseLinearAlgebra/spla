@@ -1,7 +1,23 @@
+"""Classic (reference) PageRank on plain Python adjacency structures."""
+
 import math
 
 
 def pagerank_naive(Ai, Ax, alpha, eps):
+    """PageRank by power iteration.
+
+    Repeats p[i] = (1 - alpha) / N + sum_k Ax[i][k] * p[Ai[i][k]] until the
+    L2 norm of the change drops below eps.
+
+    Args:
+        Ai: Ai[i] is the list of vertices contributing to i.
+        Ax: Ax[i][k] is the weight of the contribution of Ai[i][k] to i.
+        alpha: damping factor.
+        eps: convergence tolerance (L2 norm of the rank change).
+
+    Returns:
+        The converged PageRank vector.
+    """
     N = len(Ai)
     p_prev = [1.0 / N] * N
     error = eps + 1.0

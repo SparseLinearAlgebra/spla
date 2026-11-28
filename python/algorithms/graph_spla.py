@@ -1,13 +1,32 @@
+"""Graph loaders for the spla algorithm examples.
+
+Two on-disk formats are supported:
+- Matrix Market (.mtx), read via scipy.io.mmread;
+- "vectors" text format: three lines of space-separated numbers —
+  row indices, column indices, values.
+"""
+
 from scipy.io import mmread
 
 from pyspla import FLOAT, INT, Matrix
 
 
 def sort_by_ij(I, J, V):
+    """Sort COO triplets by (row, column) and return them as (I, J, V) lists."""
     return map(list, zip(*sorted(zip(I, J, V))))
 
 
 def read_spla(filepath, dtype=FLOAT, unit_weights=False):
+    """Read a square graph from a Matrix Market file into a spla Matrix.
+
+    Args:
+        filepath: path to the .mtx file.
+        dtype: element type of the result (INT or FLOAT).
+        unit_weights: replace all edge weights with 1.
+
+    Returns:
+        An n x n spla Matrix, where n is the largest dimension in the file.
+    """
     coo = mmread(filepath).tocoo()
     n = int(max(coo.shape))
     rows = coo.row.astype(int).tolist()
@@ -23,6 +42,18 @@ def read_spla(filepath, dtype=FLOAT, unit_weights=False):
 
 
 def read_vectors_spla(filepath, dtype=FLOAT):
+    """Read a square graph from the 3-line vectors format into a spla Matrix.
+
+    The file contains three lines: row indices, column indices, values.
+    The size n is inferred as max(index) + 1.
+
+    Args:
+        filepath: path to the vectors file.
+        dtype: element type of the result (INT or FLOAT).
+
+    Returns:
+        An n x n spla Matrix.
+    """
     with open(filepath) as f:
         I = list(map(int, f.readline().split()))
         J = list(map(int, f.readline().split()))
@@ -35,6 +66,17 @@ def read_vectors_spla(filepath, dtype=FLOAT):
 
 
 def read_mtx_pr_spla(file_path, alpha=0.85):
+    """Build the PageRank contribution matrix from a Matrix Market file.
+
+    Each unit-weight edge i -> j becomes A[i, j] = alpha / out_deg(i).
+
+    Args:
+        file_path: path to the .mtx file.
+        alpha: damping factor.
+
+    Returns:
+        An n x n FLOAT spla Matrix.
+    """
     coo = mmread(file_path).tocoo()
     n = int(max(coo.shape))
     rows = coo.row.astype(int).tolist()
@@ -48,6 +90,17 @@ def read_mtx_pr_spla(file_path, alpha=0.85):
 
 
 def read_vectors_pr_spla(file_path, alpha=0.85):
+    """Build the PageRank contribution matrix from the 3-line vectors format.
+
+    Each unit-weight edge i -> j becomes A[i, j] = alpha / out_deg(i).
+
+    Args:
+        file_path: path to the vectors file.
+        alpha: damping factor.
+
+    Returns:
+        An n x n FLOAT spla Matrix.
+    """
     with open(file_path) as f:
         I = list(map(int, f.readline().split()))
         J = list(map(int, f.readline().split()))
