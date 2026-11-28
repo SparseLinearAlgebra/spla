@@ -8,7 +8,7 @@ var searchData=
   ['int_5',['INT',['../group__spla.html#ga50adbf4f00a8835e1f227fb98780f01c',1,'spla']]],
   ['internal_6',['Internal',['../group__internal.html',1,'']]],
   ['invalidargument_7',['InvalidArgument',['../group__spla.html#ggad00e3dd620150c8d6435a879a68d4743a253ca7dd096ee0956cccee4d376cab8b',1,'spla']]],
-  ['invalidate_8',['invalidate',['../classspla_1_1TDecorationStorage.html#a4627692263b38eee810c9d73aa10dcc5',1,'spla::TDecorationStorage']]],
+  ['invalidate_8',['invalidate',['../classspla_1_1TDecorationStorage.html#a4627692263b38eee810c9d73aa10dcc5',1,'spla::TDecorationStorage::invalidate()'],['../classspla_1_1TDecorationStorage.html#a023a1c49840904637ccb0bdf262de3b8',1,'spla::TDecorationStorage::invalidate(F format)']]],
   ['invalidstate_9',['InvalidState',['../group__spla.html#ggad00e3dd620150c8d6435a879a68d4743aedf260198e4d75d1cb3c7588f7380120',1,'spla']]],
   ['io_2ecpp_10',['io.cpp',['../io_8cpp.html',1,'']]],
   ['io_2ehpp_11',['io.hpp',['../io_8hpp.html',1,'']]],

@@ -1,7 +1,7 @@
 var searchData=
 [
   ['init_0',['init',['../classspla_1_1Accelerator.html#a9c019db3734d86adeeb85918b86146d0',1,'spla::Accelerator::init()'],['../classspla_1_1CLAccelerator.html#ac5805a39b25bfca20347ad8a57f91f11',1,'spla::CLAccelerator::init()']]],
-  ['invalidate_1',['invalidate',['../classspla_1_1TDecorationStorage.html#a4627692263b38eee810c9d73aa10dcc5',1,'spla::TDecorationStorage']]],
+  ['invalidate_1',['invalidate',['../classspla_1_1TDecorationStorage.html#a4627692263b38eee810c9d73aa10dcc5',1,'spla::TDecorationStorage::invalidate()'],['../classspla_1_1TDecorationStorage.html#a023a1c49840904637ccb0bdf262de3b8',1,'spla::TDecorationStorage::invalidate(F format)']]],
   ['is_2',['is',['../classspla_1_1ref__ptr.html#a614927633b8829559bcfa97ed000603f',1,'spla::ref_ptr']]],
   ['is_5famd_3',['is_amd',['../classspla_1_1CLAccelerator.html#a4325276759a4d590529d157688aac4c3',1,'spla::CLAccelerator']]],
   ['is_5fimg_4',['is_img',['../classspla_1_1CLAccelerator.html#a9d8b7cf304b1201c4bfbcd48ccb05d2a',1,'spla::CLAccelerator']]],
