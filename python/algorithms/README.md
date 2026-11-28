@@ -1,11 +1,13 @@
 # Graph Algorithms with SPLA
 
-This project provides a Python implementation of graph algorithms using sparse
-linear algebra primitives from SPLA on GPU
+This project provides a Python implementation of graph algorithms using the
+sparse linear algebra primitives of SPLA (OpenCL-based: runs on a GPU, on CPU
+via PoCL, or with a pure-CPU build).
 
 The algorithms are tested in [`../tests/`](../tests/) against classic
 (pure-Python) reference implementations; see the development instructions in
 [`../README.md`](../README.md).
+
 ---
 
 ## Supported Algorithms
@@ -19,52 +21,34 @@ The algorithms are tested in [`../tests/`](../tests/) against classic
 
 ---
 
-SSSP should be used with undirected graphs only
-
-## Installation
-
-```bash
-cd python
-python -m venv venv
-source venv/bin/activate      
-pip install -e .
-cd algorithms
-```
-
----
-
 ## Usage
+
 ```text
-usage: main_spla.py [-h] --algo {bfs,sssp,pr,tc} [-m MATRIX] [-v VECTORS] [-o OUTPUT] [-s START] [-a ALPHA] [-e EPS]
+usage: main_spla.py [-h] --algo {bfs,sssp,pr,tc} [-m MATRIX] [-v VECTORS]
+                    [-o OUTPUT] [-s START] [-a ALPHA] [-e EPS]
 
 options:
   -h, --help            show this help message and exit
   --algo {bfs,sssp,pr,tc}
-                        Algorithm to run:
-                        bfs  - Breadth-First Search
-                        sssp - Single-Source Shortest Paths
-                        pr   - PageRank
-                        tc   - Triangle Counting
-  -m MATRIX, --matrix MATRIX
-                        Path to graph in Matrix Market format (.mtx)
-  -v VECTORS, --vectors VECTORS
+                        Algorithm to run: bfs - Breadth-First Search, sssp -
+                        Single-Source Shortest Paths, pr - PageRank, tc -
+                        Triangle Counting
+  -m, --matrix MATRIX   Path to graph in Matrix Market format (.mtx)
+  -v, --vectors VECTORS
                         Path to graph in vectors format (.txt)
-  -o OUTPUT, --output OUTPUT
-                        Output file path (default: result.txt)
-  -s START, --start START
-                        Start vertex (used in bfs, sssp; default: 0)
-  -a ALPHA, --alpha ALPHA
-                        Damping factor (used in pr; default: 0.85)
-  -e EPS, --eps EPS
-                        Convergence tolerance (used in pr; default: 1e-4)
+  -o, --output OUTPUT   Output file path
+  -s, --start START     Start vertex(default: 0)
+  -a, --alpha ALPHA     Damping factor(default: 0.85)
+  -e, --eps EPS         Convergence tolerance(default: 1e-4)
 ```
+
 ---
 
 ## Examples
 
 ```bash
-# BFS
-python main_spla.py --algo bfs -m graph.mtx -s 0 -o bfs_result.txt
+# BFS (vectors format; graph.txt ships with this directory)
+python main_spla.py --algo bfs -v graph.txt -s 0 -o bfs_result.txt
 
 # SSSP
 python main_spla.py --algo sssp -v graph.txt -s 0 -o sssp_result.txt
@@ -72,8 +56,8 @@ python main_spla.py --algo sssp -v graph.txt -s 0 -o sssp_result.txt
 # PageRank
 python main_spla.py --algo pr -v graph.txt -a 0.85 -e 1e-6 -o pr_result.txt
 
-# Triangle Counting
-python main_spla.py --algo tc -m graph.mtx -o tc_result.txt
+# Triangle Counting (Matrix Market format)
+python main_spla.py --algo tc -m ../tests/data/undirected.mtx -o tc_result.txt
 ```
 
 ---
@@ -82,27 +66,50 @@ python main_spla.py --algo tc -m graph.mtx -o tc_result.txt
 
 Two options:
 
-- `-v graph.txt` — Vectors format
-- `-m graph.mtx` — Matrix Market format (from https://sparse.tamu.edu/)
+- `-v graph.txt` — vectors format, **0-based** indices
+- `-m graph.mtx` — Matrix Market format, **1-based** indices per the
+  specification (converted to 0-based on load); see
+  [https://sparse.tamu.edu/](https://sparse.tamu.edu/)
 
+Both readers assume a **square** graph: the size `n` is taken as the largest
+index (or matrix dimension) seen, and an `n x n` matrix is built.
 
-### graph.txt
+### graph.txt (vectors format)
 
-Example 
+Three lines of space-separated numbers: row indices, column indices, values.
+
 ```text
 0 1 2      # I: source vertex indices
 1 2 0      # J: target vertex indices
-5 3 2      # V: edge weights 
+5 3 2      # V: edge weights
 ```
 
 ### graph.mtx (Matrix Market)
-Example 
+
 ```text
 %%MatrixMarket matrix coordinate real general
-% rows cols nnz
-4 4 4      #rows, cols, non-zero values
-1 2 1.0    #source vertex, target vertex, weight
+4 4 4
+1 2 1.0
 2 3 2.0
 3 4 3.0
 4 1 4.0
 ```
+
+---
+
+## Directed graphs
+
+The frontier-based algorithms (`bfs`, `sssp`) advance the frontier with either
+a **push** step (vector-matrix product) or a **pull** step (matrix-vector
+product); in the default `push_pull` mode the cheaper one is picked per
+iteration by frontier density.
+
+The push step follows directed edges correctly, but the pull step walks each
+edge `i -> j` backwards (it updates `i` from `j` via the entry `A[i, j]`), so
+it is only correct for **undirected** (symmetric) graphs.
+
+- **Undirected graphs:** all propagation modes work.
+- **Directed graphs:** use push-only propagation. `main_spla.py` already does
+  this for the vectors format; for the Matrix Market format the default
+  `push_pull` mode is used, so directed graphs should be converted to the
+  vectors format (or the call changed to `push_only=True`).
