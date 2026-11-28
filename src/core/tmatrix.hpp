@@ -130,8 +130,9 @@ namespace spla {
     template<typename T>
     Status TMatrix<T>::set_fill_value(const ref_ptr<Scalar>& value) {
         if (value) {
-            m_storage.invalidate();
-
+            // All matrix formats are sparse and never materialize the fill
+            // value in storage (it is applied on read), so no representation
+            // needs to be invalidated and no data can be lost.
             if constexpr (std::is_same<T, T_INT>::value) m_storage.set_fill_value(value->as_int());
             if constexpr (std::is_same<T, T_UINT>::value) m_storage.set_fill_value(value->as_uint());
             if constexpr (std::is_same<T, T_FLOAT>::value) m_storage.set_fill_value(value->as_float());
