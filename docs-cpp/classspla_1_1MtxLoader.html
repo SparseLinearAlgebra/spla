@@ -106,9 +106,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:afb957a5108eff829b32441b93ea7f691"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5f8957f8d1f83b8277e6d5c89cb11b13" id="r_a5f8957f8d1f83b8277e6d5c89cb11b13"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f8957f8d1f83b8277e6d5c89cb11b13">~MtxLoader</a> ()=default</td></tr>
 <tr class="separator:a5f8957f8d1f83b8277e6d5c89cb11b13"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac80ed8bd3ba912e89fd8ace740e1d36b" id="r_ac80ed8bd3ba912e89fd8ace740e1d36b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac80ed8bd3ba912e89fd8ace740e1d36b">load</a> (std::filesystem::path file_path, bool offset_indices=true, bool make_undirected=true, bool remove_loops=true)</td></tr>
-<tr class="memdesc:ac80ed8bd3ba912e89fd8ace740e1d36b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load .mtx data from given file path.  <br /></td></tr>
-<tr class="separator:ac80ed8bd3ba912e89fd8ace740e1d36b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af797f88f7427b3f8519112e812796b23" id="r_af797f88f7427b3f8519112e812796b23"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af797f88f7427b3f8519112e812796b23">load</a> (std::filesystem::path file_path, bool offset_indices=true, bool make_undirected=false, bool remove_loops=true)</td></tr>
+<tr class="memdesc:af797f88f7427b3f8519112e812796b23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load .mtx data from given file path.  <br /></td></tr>
+<tr class="separator:af797f88f7427b3f8519112e812796b23"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ace123db7dcf98a7523e6239311ff5c86" id="r_ace123db7dcf98a7523e6239311ff5c86"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace123db7dcf98a7523e6239311ff5c86">save</a> (const std::filesystem::path &amp;file_path, bool stats_only=false)</td></tr>
 <tr class="memdesc:ace123db7dcf98a7523e6239311ff5c86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves loaded data at file.  <br /></td></tr>
 <tr class="separator:ace123db7dcf98a7523e6239311ff5c86"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -120,6 +120,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a723ca9dee2a6f7b8794447c4a33e8bb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a691d5a8a8c1c5930e6fdda83e066586a" id="r_a691d5a8a8c1c5930e6fdda83e066586a"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="group__spla.html#gacd62fc06c906c671419fec138f40d5ea">uint</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a691d5a8a8c1c5930e6fdda83e066586a">get_Aj</a> () const</td></tr>
 <tr class="separator:a691d5a8a8c1c5930e6fdda83e066586a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a507dcef21bfa9d86c0a04d23219a53" id="r_a0a507dcef21bfa9d86c0a04d23219a53"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; float &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a507dcef21bfa9d86c0a04d23219a53">get_Aw</a> () const</td></tr>
+<tr class="separator:a0a507dcef21bfa9d86c0a04d23219a53"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1765e0d3cb9f8be35096978898eaac14" id="r_a1765e0d3cb9f8be35096978898eaac14"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__spla.html#gacd62fc06c906c671419fec138f40d5ea">uint</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1765e0d3cb9f8be35096978898eaac14">get_n_rows</a> () const</td></tr>
 <tr class="separator:a1765e0d3cb9f8be35096978898eaac14"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afbccfa3ae45f663a2c3940530e4bbf66" id="r_afbccfa3ae45f663a2c3940530e4bbf66"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__spla.html#gacd62fc06c906c671419fec138f40d5ea">uint</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbccfa3ae45f663a2c3940530e4bbf66">get_n_cols</a> () const</td></tr>
@@ -248,6 +250,31 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a0a507dcef21bfa9d86c0a04d23219a53" name="a0a507dcef21bfa9d86c0a04d23219a53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a507dcef21bfa9d86c0a04d23219a53">&#9670;&#160;</a></span>get_Aw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; float &gt; &amp; spla::MtxLoader::get_Aw </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="afbccfa3ae45f663a2c3940530e4bbf66" name="afbccfa3ae45f663a2c3940530e4bbf66"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afbccfa3ae45f663a2c3940530e4bbf66">&#9670;&#160;</a></span>get_n_cols()</h2>
 
@@ -323,8 +350,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ac80ed8bd3ba912e89fd8ace740e1d36b" name="ac80ed8bd3ba912e89fd8ace740e1d36b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac80ed8bd3ba912e89fd8ace740e1d36b">&#9670;&#160;</a></span>load()</h2>
+<a id="af797f88f7427b3f8519112e812796b23" name="af797f88f7427b3f8519112e812796b23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af797f88f7427b3f8519112e812796b23">&#9670;&#160;</a></span>load()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -342,7 +369,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>make_undirected</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>, </td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>make_undirected</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

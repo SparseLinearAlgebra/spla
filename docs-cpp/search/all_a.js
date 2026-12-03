@@ -15,7 +15,7 @@ var searchData=
   ['lnot_5ffloat_12',['LNOT_FLOAT',['../group__spla.html#ga523cffeb51ac6eb2f8f1d8fbff69037a',1,'spla']]],
   ['lnot_5fint_13',['LNOT_INT',['../group__spla.html#gaf94ad218a2a904a346378583172c2601',1,'spla']]],
   ['lnot_5fuint_14',['LNOT_UINT',['../group__spla.html#ga5f3b10b4807cc026d4d38805f6f06872',1,'spla']]],
-  ['load_15',['load',['../classspla_1_1MtxLoader.html#ac80ed8bd3ba912e89fd8ace740e1d36b',1,'spla::MtxLoader']]],
+  ['load_15',['load',['../classspla_1_1MtxLoader.html#af797f88f7427b3f8519112e812796b23',1,'spla::MtxLoader']]],
   ['log_5ffloat_16',['LOG_FLOAT',['../group__spla.html#gac7654abcef36f249dd61da6fafb71035',1,'spla']]],
   ['log_5fmsg_17',['LOG_MSG',['../logger_8hpp.html#af10c23177855b77e6dfb971906b5f027',1,'logger.hpp']]],
   ['log_5fmsg_18',['log_msg',['../classspla_1_1Logger.html#a78d3d9ed5039a24041b5d9e2850a1e68',1,'spla::Logger']]],
