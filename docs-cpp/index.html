@@ -138,68 +138,61 @@ $(function(){ initResizable(false); });
 </div><!-- fragment --><p>Run bfs algorithm starting from 0-vertex with the graph adjacency matrix created earlier. None, that <code>spla</code> will automatically select GPU-based acceleration backed for computations.</p>
 <div class="fragment"><div class="line">v, c, d = bfs(0, A)</div>
 </div><!-- fragment --><h2>Performance</h2>
-<p>Spla shows greate performance comparing to Nvidia CUDA based optimized GraphBLAST library, processing large graphs in extreme cases counting 1 BILLION edges with speed and without memory issues. Also, spla shows outstanding performance in Page-Rank algorithms, outperforming low-level Nvidia CUDA highly-optimized Gunrock library. Spla shows scalability on GPUs on Intel, Nvidia and AMD with acceptable performance. Spla can be run even on integrated GPUs. Here you can get good speedup, what is much faster than <code>scipy</code> or <code>networkx</code>.</p>
-<p>More details with performance study given down bellow.</p>
+<p>spla is benchmarked against Gunrock (CUDA) and LAGraph (SuiteSparse:GraphBLAST, used as the CPU baseline) on four algorithms — BFS, SSSP, PageRank and Triangle Counting — across 18 real-world sparse graphs on four hosts spanning x86-64 Intel, x86-64 AMD and RISC-V hardware: from discrete datacenter GPUs (NVIDIA Tesla V100, AMD Radeon RX 6750 XT) to integrated GPUs (AMD Radeon Vega 8, Intel Iris Xe, IMG PowerVR) and CPU-only execution via PoCL.</p>
+<p>An interactive dashboard with the complete dataset is available at <a href="https://sparselinearalgebra.github.io/graph-bench/">full benchmarking results</a>.</p>
+<p>The figures below share the same nine graphs — those with successful runs on every platform shown — ordered by size (number of non-zero entries).</p>
 <h3>Comparison on a Nvidia GPU</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone"><img src="./docs/stats/rq1_rel.png" alt="stats" class="inline"/>    </th></tr>
+<th class="markdownTableHeadLeft"><img src="./docs/stats/nvidia_comparison.png" alt="nvidia comparison" class="inline"/>    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Description: Relative speedup of GraphBLAST, Gunrock and Spla compared to a LaGraph (SuiteSparse) used a baseline. Logarithmic scale is used.   </td></tr>
+<td class="markdownTableBodyLeft">Description: Relative speedup of spla on the V100, spla on the CPU (via PoCL) and Gunrock on the V100, compared to LAGraph on the host CPU (dashed line, 1.0), per algorithm. Logarithmic scale.   </td></tr>
 </table>
 <blockquote class="doxtable">
-<p>&zwj;<b>Configuration</b>: Ubuntu 20.04, 3.40Hz Intel Core i7-6700 4-core CPU, DDR4 64Gb RAM, Nvidia GeForce GTX 1070 dedicated GPU with 8Gb on-board VRAM. </p>
+<p>&zwj;<b>Configuration</b>: Ubuntu 26.04, AMD Ryzen 7 PRO 5755G 8-core CPU, 57 GB RAM, NVIDIA Tesla V100 dedicated GPU with 32 GB HBM2. </p>
 </blockquote>
-<h3>Scalability on Intel, Amd and Nvidia GPUs</h3>
+<h3>Scalability on Intel, AMD and Nvidia GPUs</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone"><img src="./docs/stats/rq2_cores.png" alt="stats" class="inline"/>    </th></tr>
+<th class="markdownTableHeadLeft"><img src="./docs/stats/gpu_scalability.png" alt="gpu scalability" class="inline"/>    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Description: Throughput of Spla library shown as a number of processed edges/s per single GPU core. Logarithmic scale is used.   </td></tr>
+<td class="markdownTableBodyLeft">Description: spla throughput in edges/s per smallest shader unit (CUDA cores, AMD stream processors, Intel EU×8) on all five benchmarked GPUs, per algorithm. Logarithmic scale.   </td></tr>
 </table>
 <blockquote class="doxtable">
-<p>&zwj;<b>Configuration</b>: Nvidia GeForce GTX 1070 dedicated GPU with 8Gb on-board VRAM, Intel Arc A770 flux dedicated GPU with 8GB on-board VRAM and or AMD Radeon Vega Frontier Edition dedicated GPU with 16GB on-board VRAM. </p>
+<p>&zwj;<b>Configuration</b>: NVIDIA Tesla V100 (5120 cores), AMD Radeon RX 6750 XT (2560 cores), AMD Radeon Vega 8 iGPU (512 cores), Intel Iris Xe iGPU (640 cores), IMG PowerVR BXE-2-32 iGPU (32 cores, RISC-V Spacemit X60). </p>
 </blockquote>
-<h3>Comparison running on integrated Intel and Amd GPUs</h3>
+<h3>Comparison running on integrated GPUs</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone"><img src="./docs/stats/rq3_int.png" alt="stats" class="inline"/>    </th></tr>
+<th class="markdownTableHeadLeft"><img src="./docs/stats/igpu_comparison.png" alt="igpu comparison" class="inline"/>    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Description: Relative speedup of Spla compared to a LaGraph (SuiteSparse) used a baseline running on a single CPU device with integrated GPU.   </td></tr>
+<td class="markdownTableBodyLeft">Description: Relative speedup of spla on three integrated GPUs compared to LAGraph on each iGPU's own host CPU (dashed line, 1.0), per algorithm. Logarithmic scale.   </td></tr>
 </table>
 <blockquote class="doxtable">
-<p>&zwj;<b>Configuration</b>: Ubuntu 20.04, 3.40Hz Intel Core i7-6700 4-core CPU, DDR4 64Gb RAM, Intel HD Graphics 530 integrated GPU and Ubuntu 22.04, 4.70Hz AMD Ryzen 9 7900x 12-core CPU, DDR4 128 GB RAM, AMD GFX1036 integrated GPU. </p>
+<p>&zwj;<b>Configuration</b>: AMD Ryzen 7 PRO 5755G + Radeon Vega 8 (Ubuntu 26.04), Intel Core i5-1340P + Iris Xe (Arch Linux), Spacemit X60 RISC-V + PowerVR BXE-2-32 (Bianbu 3.0.1). </p>
 </blockquote>
 <h3>Dataset</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Name   </th><th class="markdownTableHeadRight">Vertices   </th><th class="markdownTableHeadRight">Edges   </th><th class="markdownTableHeadRight">Avg Deg   </th><th class="markdownTableHeadRight">Sd Deg   </th><th class="markdownTableHeadRight">Max Deg   </th><th class="markdownTableHeadRight">Link    </th></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">1138_bus   </td><td class="markdownTableBodyRight">1.1K   </td><td class="markdownTableBodyRight">2.9K   </td><td class="markdownTableBodyRight">2.6   </td><td class="markdownTableBodyRight">1.8   </td><td class="markdownTableBodyRight">17.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/HB/1138_bus.tar.gz">link</a>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">bcsstk08   </td><td class="markdownTableBodyRight">1.1K   </td><td class="markdownTableBodyRight">11.9K   </td><td class="markdownTableBodyRight">11.1   </td><td class="markdownTableBodyRight">21.1   </td><td class="markdownTableBodyRight">338.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/HB/bcsstk08.tar.gz">link</a>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">bcsstk33   </td><td class="markdownTableBodyRight">8.7K   </td><td class="markdownTableBodyRight">583.2K   </td><td class="markdownTableBodyRight">66.7   </td><td class="markdownTableBodyRight">16.1   </td><td class="markdownTableBodyRight">140.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/HB/bcsstk33.tar.gz">link</a>    </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">coAuthorsCiteseer   </td><td class="markdownTableBodyRight">227.3K   </td><td class="markdownTableBodyRight">1.6M   </td><td class="markdownTableBodyRight">7.2   </td><td class="markdownTableBodyRight">10.6   </td><td class="markdownTableBodyRight">1372.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/coAuthorsCiteseer.tar.gz">link</a>    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">coPapersDBLP   </td><td class="markdownTableBodyRight">540.5K   </td><td class="markdownTableBodyRight">30.5M   </td><td class="markdownTableBodyRight">56.4   </td><td class="markdownTableBodyRight">66.2   </td><td class="markdownTableBodyRight">3299.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/coPapersDBLP.tar.gz">link</a>    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">roadNet-CA   </td><td class="markdownTableBodyRight">1.97M   </td><td class="markdownTableBodyRight">5.5M   </td><td class="markdownTableBodyRight">2.8   </td><td class="markdownTableBodyRight">1.0   </td><td class="markdownTableBodyRight">12.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/SNAP/roadNet-CA.tar.gz">link</a>    </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">amazon-2008   </td><td class="markdownTableBodyRight">735.3K   </td><td class="markdownTableBodyRight">7.0M   </td><td class="markdownTableBodyRight">9.6   </td><td class="markdownTableBodyRight">7.6   </td><td class="markdownTableBodyRight">1077.0   </td><td class="markdownTableBodyRight"><a href="http://sparse.tamu.edu/LAW/amazon-2008">link</a>    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">hollywood-2009   </td><td class="markdownTableBodyRight">1.1M   </td><td class="markdownTableBodyRight">112.8M   </td><td class="markdownTableBodyRight">98.9   </td><td class="markdownTableBodyRight">271.9   </td><td class="markdownTableBodyRight">11467.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/LAW/hollywood-2009.tar.gz">link</a>    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">belgium_osm   </td><td class="markdownTableBodyRight">1.4M   </td><td class="markdownTableBodyRight">3.1M   </td><td class="markdownTableBodyRight">2.2   </td><td class="markdownTableBodyRight">0.5   </td><td class="markdownTableBodyRight">10.0   </td><td class="markdownTableBodyRight"><a href="http://sparse.tamu.edu/DIMACS10/belgium_osm">link</a>    </td></tr>
+<td class="markdownTableBodyLeft">coPapersDBLP   </td><td class="markdownTableBodyRight">540.5K   </td><td class="markdownTableBodyRight">30.5M   </td><td class="markdownTableBodyRight">56.4   </td><td class="markdownTableBodyRight">66.2   </td><td class="markdownTableBodyRight">3299.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/coPapersDBLP.tar.gz">link</a>    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">roadNet-CA   </td><td class="markdownTableBodyRight">2.0M   </td><td class="markdownTableBodyRight">5.5M   </td><td class="markdownTableBodyRight">2.8   </td><td class="markdownTableBodyRight">1.0   </td><td class="markdownTableBodyRight">12.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/SNAP/roadNet-CA.tar.gz">link</a>    </td></tr>
+<td class="markdownTableBodyLeft">cit-Patents   </td><td class="markdownTableBodyRight">3.77M   </td><td class="markdownTableBodyRight">33.0M   </td><td class="markdownTableBodyRight">8.8   </td><td class="markdownTableBodyRight">10.5   </td><td class="markdownTableBodyRight">793.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/SNAP/cit-Patents.tar.gz">link</a>    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">com-Orkut   </td><td class="markdownTableBodyRight">3.1M   </td><td class="markdownTableBodyRight">234.4M   </td><td class="markdownTableBodyRight">76.3   </td><td class="markdownTableBodyRight">154.8   </td><td class="markdownTableBodyRight">33313.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/SNAP/com-Orkut.tar.gz">link</a>    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">cit-Patents   </td><td class="markdownTableBodyRight">3.8M   </td><td class="markdownTableBodyRight">33.0M   </td><td class="markdownTableBodyRight">8.8   </td><td class="markdownTableBodyRight">10.5   </td><td class="markdownTableBodyRight">793.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/SNAP/cit-Patents.tar.gz">link</a>    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">rgg_n_2_22_s0   </td><td class="markdownTableBodyRight">4.2M   </td><td class="markdownTableBodyRight">60.7M   </td><td class="markdownTableBodyRight">14.5   </td><td class="markdownTableBodyRight">3.8   </td><td class="markdownTableBodyRight">36.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/rgg_n_2_22_s0.tar.gz">link</a>    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">soc-LiveJournal   </td><td class="markdownTableBodyRight">4.8M   </td><td class="markdownTableBodyRight">85.7M   </td><td class="markdownTableBodyRight">17.7   </td><td class="markdownTableBodyRight">52.0   </td><td class="markdownTableBodyRight">20333.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/SNAP/soc-LiveJournal1.tar.gz">link</a>    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">indochina-2004   </td><td class="markdownTableBodyRight">7.4M   </td><td class="markdownTableBodyRight">302.0M   </td><td class="markdownTableBodyRight">40.7   </td><td class="markdownTableBodyRight">329.6   </td><td class="markdownTableBodyRight">256425.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/LAW/indochina-2004.tar.gz">link</a>    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">rgg_n_2_23_s0   </td><td class="markdownTableBodyRight">8.4M   </td><td class="markdownTableBodyRight">127.0M   </td><td class="markdownTableBodyRight">15.1   </td><td class="markdownTableBodyRight">3.9   </td><td class="markdownTableBodyRight">40.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/rgg_n_2_23_s0.tar.gz">link</a>    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">road_central   </td><td class="markdownTableBodyRight">14.1M   </td><td class="markdownTableBodyRight">33.9M   </td><td class="markdownTableBodyRight">2.4   </td><td class="markdownTableBodyRight">0.9   </td><td class="markdownTableBodyRight">8.0   </td><td class="markdownTableBodyRight"><a href="http://sparse.tamu.edu/DIMACS10/road_central">link</a>   </td></tr>
+<td class="markdownTableBodyLeft">soc-LiveJournal   </td><td class="markdownTableBodyRight">4.85M   </td><td class="markdownTableBodyRight">85.7M   </td><td class="markdownTableBodyRight">17.7   </td><td class="markdownTableBodyRight">52.0   </td><td class="markdownTableBodyRight">20333.0   </td><td class="markdownTableBodyRight"><a href="https://suitesparse-collection-website.herokuapp.com/MM/SNAP/soc-LiveJournal1.tar.gz">link</a>   </td></tr>
 </table>
 <h2>Building from sources</h2>
 <h3>Prerequisites</h3>
