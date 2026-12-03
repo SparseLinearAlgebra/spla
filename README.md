@@ -100,58 +100,61 @@ v, c, d = bfs(0, A)
 
 ## Performance
 
-Spla shows greate performance comparing to Nvidia CUDA based optimized GraphBLAST library, processing large graphs
-in extreme cases counting 1 BILLION edges with speed and without memory issues. Also, spla shows outstanding performance
-in Page-Rank algorithms, outperforming low-level Nvidia CUDA highly-optimized Gunrock library. Spla shows scalability
-on GPUs on Intel, Nvidia and AMD with acceptable performance. Spla can be run even on integrated GPUs. Here you can
-get good speedup, what is much faster than `scipy` or `networkx`.
+spla is benchmarked against Gunrock (CUDA) and LAGraph (SuiteSparse:GraphBLAST,
+used as the CPU baseline) on four algorithms — BFS, SSSP, PageRank and Triangle
+Counting — across 18 real-world sparse graphs on four hosts spanning x86-64
+Intel, x86-64 AMD and RISC-V hardware: from discrete datacenter GPUs (NVIDIA
+Tesla V100, AMD Radeon RX 6750 XT) to integrated GPUs (AMD Radeon Vega 8,
+Intel Iris Xe, IMG PowerVR) and CPU-only execution via PoCL.
 
-More details with performance study given down bellow.
+An interactive dashboard with the complete dataset is available at
+[full benchmarking results](https://sparselinearalgebra.github.io/graph-bench/).
+
+The figures below share the same nine graphs — those with successful runs on
+every platform shown — ordered by size (number of non-zero entries).
 
 ### Comparison on a Nvidia GPU
 
-| ![stats](./docs/stats/rq1_rel.png)                                                                                                            |
-|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| Description: Relative speedup of GraphBLAST, Gunrock and Spla compared to a LaGraph (SuiteSparse) used a baseline. Logarithmic scale is used. |
+| ![nvidia comparison](./docs/stats/nvidia_comparison.png) |
+|:---------------------------------------------------------|
+| Description: Relative speedup of spla on the V100, spla on the CPU (via PoCL) and Gunrock on the V100, compared to LAGraph on the host CPU (dashed line, 1.0), per algorithm. Logarithmic scale. |
 
-> **Configuration**: Ubuntu 20.04, 3.40Hz Intel Core i7-6700 4-core CPU, DDR4 64Gb RAM, Nvidia GeForce GTX 1070
-> dedicated GPU with 8Gb on-board VRAM.
+> **Configuration**: Ubuntu 26.04, AMD Ryzen 7 PRO 5755G 8-core CPU, 57 GB RAM,
+> NVIDIA Tesla V100 dedicated GPU with 32 GB HBM2.
 
-### Scalability on Intel, Amd and Nvidia GPUs
+### Scalability on Intel, AMD and Nvidia GPUs
 
-| ![stats](./docs/stats/rq2_cores.png)                                                                                           |
-|--------------------------------------------------------------------------------------------------------------------------------|
-| Description: Throughput of Spla library shown as a number of processed edges/s per single GPU core. Logarithmic scale is used. |
+| ![gpu scalability](./docs/stats/gpu_scalability.png) |
+|:-----------------------------------------------------|
+| Description: spla throughput in edges/s per smallest shader unit (CUDA cores, AMD stream processors, Intel EU×8) on all five benchmarked GPUs, per algorithm. Logarithmic scale. |
 
-> **Configuration**: Nvidia GeForce GTX 1070 dedicated GPU with 8Gb on-board VRAM, Intel Arc A770 flux dedicated GPU
-> with 8GB on-board VRAM and or AMD Radeon Vega Frontier Edition dedicated GPU with 16GB on-board VRAM.
+> **Configuration**: NVIDIA Tesla V100 (5120 cores), AMD Radeon RX 6750 XT
+> (2560 cores), AMD Radeon Vega 8 iGPU (512 cores), Intel Iris Xe iGPU
+> (640 cores), IMG PowerVR BXE-2-32 iGPU (32 cores, RISC-V Spacemit X60).
 
-### Comparison running on integrated Intel and Amd GPUs
+### Comparison running on integrated GPUs
 
-| ![stats](./docs/stats/rq3_int.png)                                                                                                            |
-|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| Description: Relative speedup of Spla compared to a LaGraph (SuiteSparse) used a baseline running on a single CPU device with integrated GPU. |
+| ![igpu comparison](./docs/stats/igpu_comparison.png) |
+|:-----------------------------------------------------|
+| Description: Relative speedup of spla on three integrated GPUs compared to LAGraph on each iGPU's own host CPU (dashed line, 1.0), per algorithm. Logarithmic scale. |
 
-> **Configuration**: Ubuntu 20.04, 3.40Hz Intel Core i7-6700 4-core CPU, DDR4 64Gb RAM, Intel HD Graphics 530 integrated
-> GPU and Ubuntu 22.04, 4.70Hz AMD Ryzen 9 7900x 12-core CPU, DDR4 128 GB RAM, AMD GFX1036 integrated GPU.
+> **Configuration**: AMD Ryzen 7 PRO 5755G + Radeon Vega 8 (Ubuntu 26.04),
+> Intel Core i5-1340P + Iris Xe (Arch Linux), Spacemit X60 RISC-V + PowerVR
+> BXE-2-32 (Bianbu 3.0.1).
 
 ### Dataset
 
 | Name              | Vertices |   Edges | Avg Deg | Sd Deg |   Max Deg |                                                                                              Link |
 |:------------------|---------:|--------:|--------:|-------:|----------:|--------------------------------------------------------------------------------------------------:|
+| 1138_bus          |     1.1K |    2.9K |     2.6 |    1.8 |      17.0 |                                       [link](https://suitesparse-collection-website.herokuapp.com/MM/HB/1138_bus.tar.gz) |
+| bcsstk08          |     1.1K |   11.9K |    11.1 |   21.1 |     338.0 |                                         [link](https://suitesparse-collection-website.herokuapp.com/MM/HB/bcsstk08.tar.gz) |
+| bcsstk33          |     8.7K |  583.2K |    66.7 |   16.1 |     140.0 |                                         [link](https://suitesparse-collection-website.herokuapp.com/MM/HB/bcsstk33.tar.gz) |
 | coAuthorsCiteseer |   227.3K |    1.6M |     7.2 |   10.6 |    1372.0 | [link](https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/coAuthorsCiteseer.tar.gz) |
-| coPapersDBLP      |   540.5K |   30.5M |    56.4 |   66.2 |    3299.0 |      [link](https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/coPapersDBLP.tar.gz) |
+| roadNet-CA        |    1.97M |    5.5M |     2.8 |    1.0 |      12.0 |            [link](https://suitesparse-collection-website.herokuapp.com/MM/SNAP/roadNet-CA.tar.gz) |
 | amazon-2008       |   735.3K |    7.0M |     9.6 |    7.6 |    1077.0 |                                                    [link](http://sparse.tamu.edu/LAW/amazon-2008) |
-| hollywood-2009    |     1.1M |  112.8M |    98.9 |  271.9 |   11467.0 |         [link](https://suitesparse-collection-website.herokuapp.com/MM/LAW/hollywood-2009.tar.gz) |
-| belgium_osm       |     1.4M |    3.1M |     2.2 |    0.5 |      10.0 |                                               [link](http://sparse.tamu.edu/DIMACS10/belgium_osm) |
-| roadNet-CA        |     2.0M |    5.5M |     2.8 |    1.0 |      12.0 |            [link](https://suitesparse-collection-website.herokuapp.com/MM/SNAP/roadNet-CA.tar.gz) |
-| com-Orkut         |     3.1M |  234.4M |    76.3 |  154.8 |   33313.0 |             [link](https://suitesparse-collection-website.herokuapp.com/MM/SNAP/com-Orkut.tar.gz) |
-| cit-Patents       |     3.8M |   33.0M |     8.8 |   10.5 |     793.0 |           [link](https://suitesparse-collection-website.herokuapp.com/MM/SNAP/cit-Patents.tar.gz) |
-| rgg_n_2_22_s0     |     4.2M |   60.7M |    14.5 |    3.8 |      36.0 |     [link](https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/rgg_n_2_22_s0.tar.gz) |
-| soc-LiveJournal   |     4.8M |   85.7M |    17.7 |   52.0 |   20333.0 |      [link](https://suitesparse-collection-website.herokuapp.com/MM/SNAP/soc-LiveJournal1.tar.gz) |
-| indochina-2004    |     7.4M |  302.0M |    40.7 |  329.6 |  256425.0 |         [link](https://suitesparse-collection-website.herokuapp.com/MM/LAW/indochina-2004.tar.gz) |
-| rgg_n_2_23_s0     |     8.4M |  127.0M |    15.1 |    3.9 |      40.0 |     [link](https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/rgg_n_2_23_s0.tar.gz) |
-| road_central      |    14.1M |   33.9M |     2.4 |    0.9 |       8.0 |                                              [link](http://sparse.tamu.edu/DIMACS10/road_central) |
+| coPapersDBLP      |   540.5K |   30.5M |    56.4 |   66.2 |    3299.0 |      [link](https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/coPapersDBLP.tar.gz) |
+| cit-Patents       |    3.77M |   33.0M |     8.8 |   10.5 |     793.0 |           [link](https://suitesparse-collection-website.herokuapp.com/MM/SNAP/cit-Patents.tar.gz) |
+| soc-LiveJournal   |    4.85M |   85.7M |    17.7 |   52.0 |   20333.0 |      [link](https://suitesparse-collection-website.herokuapp.com/MM/SNAP/soc-LiveJournal1.tar.gz) |
 
 ## Building from sources
 
