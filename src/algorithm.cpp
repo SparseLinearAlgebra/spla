@@ -218,7 +218,7 @@ namespace spla {
                 exec_vxm_masked(frontier, dummy_mask, feedback, A, PLUS_FLOAT, MIN_FLOAT, ALWAYS_FLOAT, inf_init);
             } else {
                 if (!a_pull_ready) {
-                    A_pull       = Matrix::make(N, N, FLOAT);
+                    A_pull = Matrix::make(N, N, FLOAT);
                     exec_m_transpose(A_pull, A, IDENTITY_FLOAT);
                     a_pull_ready = true;
                 }

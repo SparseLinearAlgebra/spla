@@ -50,11 +50,11 @@ namespace {
     };
 
     // Build a spla::Matrix and the naive adjacency lists from the same edge list.
-    void build_graph(const std::vector<Edge>& edges,
-                     spla::uint               N,
-                     spla::ref_ptr<spla::Matrix>& A,
+    void build_graph(const std::vector<Edge>&              edges,
+                     spla::uint                            N,
+                     spla::ref_ptr<spla::Matrix>&          A,
                      std::vector<std::vector<spla::uint>>& Ai,
-                     std::vector<std::vector<float>>&     Ax) {
+                     std::vector<std::vector<float>>&      Ax) {
         A = spla::Matrix::make(N, N, spla::FLOAT);
         Ai.assign(N, std::vector<spla::uint>());
         Ax.assign(N, std::vector<float>());
@@ -72,9 +72,9 @@ namespace {
     // keep the accelerator busy would corrupt the remaining tests.
     void run_sssp_timed(spla::ref_ptr<spla::Vector>     v,
                         spla::ref_ptr<spla::Matrix>     A,
-                        spla::uint                       s,
-                        spla::ref_ptr<spla::Descriptor>  desc,
-                        int                              timeout_ms) {
+                        spla::uint                      s,
+                        spla::ref_ptr<spla::Descriptor> desc,
+                        int                             timeout_ms) {
         std::atomic<bool> done{false};
         std::thread       worker([&]() {
             spla::sssp(v, A, s, desc);
@@ -113,14 +113,14 @@ namespace {
     }
 
     // Run one directed-graph scenario and check it against the naive reference.
-    void check_case(const std::string&                    name,
-                    const std::vector<Edge>&              edges,
-                    spla::uint                             N,
-                    spla::uint                             s,
-                    spla::ref_ptr<spla::Descriptor>        desc) {
-        spla::ref_ptr<spla::Matrix>                        A;
-        std::vector<std::vector<spla::uint>>               Ai;
-        std::vector<std::vector<float>>                    Ax;
+    void check_case(const std::string&              name,
+                    const std::vector<Edge>&        edges,
+                    spla::uint                      N,
+                    spla::uint                      s,
+                    spla::ref_ptr<spla::Descriptor> desc) {
+        spla::ref_ptr<spla::Matrix>          A;
+        std::vector<std::vector<spla::uint>> Ai;
+        std::vector<std::vector<float>>      Ax;
         build_graph(edges, N, A, Ai, Ax);
 
         std::vector<float> ref(N);
@@ -132,7 +132,7 @@ namespace {
         expect_distances(v, ref);
     }
 
-} // namespace
+}// namespace
 
 TEST(sssp_directed, path) {
     // 0 -> 1 -> 2 -> ... -> 99 (unit weights). The sink has no out-edges, which
@@ -182,12 +182,12 @@ TEST(sssp_directed, cycle) {
 TEST(sssp_directed, random_directed) {
     // A small random directed graph with positive integer weights and a few
     // unreachable vertices, exercised with the default push-pull schedule.
-    const spla::uint N = 64;
-    std::mt19937     rng(12345);
+    const spla::uint                          N = 64;
+    std::mt19937                              rng(12345);
     std::uniform_int_distribution<spla::uint> dst(0, N - 1);
     std::uniform_int_distribution<int>        weight(1, 10);
 
-    std::vector<Edge> edges;
+    std::vector<Edge>              edges;
     std::vector<std::vector<bool>> present(N, std::vector<bool>(N, false));
     for (int k = 0; k < 200; ++k) {
         const spla::uint i = dst(rng);
