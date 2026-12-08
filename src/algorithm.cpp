@@ -187,6 +187,16 @@ namespace spla {
 
         if (!(push || pull || push_pull)) push = true;
 
+        // The pull relaxes in-edges: for a vertex j it takes the minimum over its
+        // in-neighbors i of (dist[i] + A[i, j]). The masked mxv kernel aggregates
+        // over the rows of the matrix (out-neighbors), which only coincides with
+        // in-neighbors for symmetric graphs. Feeding it the transposed adjacency
+        // (whose rows are the in-edges of A) makes the pull correct for directed
+        // matrices as well; for symmetric matrices A^T == A so this is a no-op.
+        // Built lazily so push-only schedules pay no transpose cost.
+        ref_ptr<Matrix> A_pull;
+        bool            a_pull_ready = false;
+
 #ifndef SPLA_RELEASE
         std::string mode;
         if (push_pull) mode = "(push_pull " + std::to_string(front_factor * 100.0f) + "%)";
@@ -207,7 +217,12 @@ namespace spla {
             if (push || (push_pull && is_push_better)) {
                 exec_vxm_masked(frontier, dummy_mask, feedback, A, PLUS_FLOAT, MIN_FLOAT, ALWAYS_FLOAT, inf_init);
             } else {
-                exec_mxv_masked(frontier, dummy_mask, A, feedback, PLUS_FLOAT, MIN_FLOAT, ALWAYS_FLOAT, inf_init);
+                if (!a_pull_ready) {
+                    A_pull       = Matrix::make(N, N, FLOAT);
+                    exec_m_transpose(A_pull, A, IDENTITY_FLOAT);
+                    a_pull_ready = true;
+                }
+                exec_mxv_masked(frontier, dummy_mask, A_pull, feedback, PLUS_FLOAT, MIN_FLOAT, ALWAYS_FLOAT, inf_init);
             }
 
             exec_v_eadd_fdb(v, frontier, feedback, MIN_FLOAT);
