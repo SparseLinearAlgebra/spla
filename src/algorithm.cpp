@@ -73,6 +73,18 @@ namespace spla {
 
         if (!(push || pull || push_pull)) push = true;
 
+        // The pull kernel (mxv) aggregates over the rows of the matrix, i.e. over
+        // the out-neighbors of each vertex, while BFS pull needs the in-neighbors.
+        // The rows of the transposed adjacency are exactly the in-edges of A, so
+        // the pull is fed A^T. For symmetric matrices A^T == A and this is a no-op.
+        ref_ptr<Matrix> A_pull;
+        auto            ensure_A_pull = [&]() {
+            if (!A_pull) {
+                A_pull = Matrix::make(N, N, INT);
+                exec_m_transpose(A_pull, A, IDENTITY_INT);
+            }
+        };
+
 #ifndef SPLA_RELEASE
         std::string mode;
         if (push_pull) mode = "(push_pull " + std::to_string(front_factor * 100.0f) + "%)";
@@ -96,7 +108,8 @@ namespace spla {
             if (push || (push_pull && is_push_better)) {
                 exec_vxm_masked(frontier_new, v, frontier_prev, A, BAND_INT, BOR_INT, EQZERO_INT, zero, desc);
             } else {
-                exec_mxv_masked(frontier_new, v, A, frontier_prev, BAND_INT, BOR_INT, EQZERO_INT, zero, desc);
+                ensure_A_pull();
+                exec_mxv_masked(frontier_new, v, A_pull, frontier_prev, BAND_INT, BOR_INT, EQZERO_INT, zero, desc);
             }
 
             exec_v_count_mf(frontier_size, frontier_new);
