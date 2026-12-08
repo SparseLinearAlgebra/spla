@@ -99,7 +99,18 @@ namespace spla {
 
             const uint n = p_cl_v->values;
 
-            if (n == 0) return Status::Ok;
+            if (n == 0) {
+                // No candidates to relax: the feedback must be emptied. Unlike the
+                // CPU backend, the AccCoo format has no discard validator, so
+                // validate_wd above does not clear it. Leaving the stale feedback
+                // from the previous iteration in place makes v_count_mf report a
+                // non-empty frontier, which breaks termination on directed graphs
+                // (whose sinks produce an empty relaxation frontier).
+                p_cl_fdb->values = 0;
+                p_cl_fdb->Ai     = cl::Buffer();
+                p_cl_fdb->Ax     = cl::Buffer();
+                return Status::Ok;
+            }
 
             CLCounterWrapper cl_fdb_size;
             cl::Buffer       cl_fdb_i(p_cl_acc->get_context(), CL_MEM_READ_WRITE | CL_MEM_HOST_NO_ACCESS, sizeof(uint) * n);
