@@ -410,6 +410,7 @@ endif ()
 
 if (SPLA_BUILD_TESTS)
     message(STATUS "Add tests directory")
+    enable_testing()
     add_subdirectory(tests)
 
     if (SPLA_TARGET_WINDOWS)
