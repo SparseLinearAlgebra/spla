@@ -172,7 +172,14 @@ namespace spla {
             }
             buffer_offset = line_end + 1;
 
-            assert(i > 0 && j > 0);
+            // MTX indices are 1-based; validate they are within the declared
+            // matrix bounds before storing. Reject malformed input instead of
+            // letting out-of-range indices propagate downstream (UB/OOB).
+            if (i < 1 || i > m_n_rows || j < 1 || j > m_n_cols) {
+                std::cerr << "MtxLoader: out-of-range index (" << i << ", " << j
+                          << ") in " << m_n_rows << "x" << m_n_cols << " matrix" << std::endl;
+                return false;
+            }
 
             if (remove_loops) {
                 if (i == j) continue;
